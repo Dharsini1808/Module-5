@@ -31,6 +31,69 @@ To write a Python program that uses **Hierarchical Inheritance** to input and di
 5. Display collected information using class methods.
 
 ## Program
-Add code here
-## Sample Output
+```
+class Details:
+    def getName(self, name):
+        self.name = name
 
+    def getAge(self, age):
+        self.age = age
+
+
+class Employee(Details):
+    def getEmployeeDetails(self, name, age, employee_id, department):
+        self.getName(name)
+        self.getAge(age)
+        self.employee_id = employee_id
+        self.department = department
+
+    def displayEmployee(self):
+        print("\n--- Employee Details ---")
+        print("Name:", self.name)
+        print("Age:", self.age)
+        print("Employee ID:", self.employee_id)
+        print("Department:", self.department)
+
+
+class Patient(Details):
+    def getPatientDetails(self, name, age, patient_id, disease):
+        self.getName(name)
+        self.getAge(age)
+        self.patient_id = patient_id
+        self.disease = disease
+
+    def displayPatient(self):
+        print("\n--- Patient Details ---")
+        print("Name:", self.name)
+        print("Age:", self.age)
+        print("Patient ID:", self.patient_id)
+        print("Disease:", self.disease)
+
+
+# Get user input for Employee
+emp_name = input("Enter employee name: ")
+emp_age = int(input("Enter employee age: "))
+emp_id = input("Enter employee ID: ")
+emp_dept = input("Enter department: ")
+
+emp = Employee()
+emp.getEmployeeDetails(emp_name, emp_age, emp_id, emp_dept)
+
+# Get user input for Patient
+pat_name = input("\nEnter patient name: ")
+pat_age = int(input("Enter patient age: "))
+pat_id = input("Enter patient ID: ")
+pat_disease = input("Enter disease: ")
+
+pat = Patient()
+pat.getPatientDetails(pat_name, pat_age, pat_id, pat_disease)
+
+# Display collected information
+emp.displayEmployee()
+pat.displayPatient()
+```
+## Sample Output
+<img width="357" height="565" alt="Screenshot 2026-12-10 123617" src="https://github.com/user-attachments/assets/83e48833-b35c-4b32-93d6-e2568a0eaa04" />
+
+##Result
+program has been executed successfully
